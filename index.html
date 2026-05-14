@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cohere x Bhanu Kumar &middot; Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:    #05070a;
+  --bg2:   #0a0d12;
+  --bg3:   #10141b;
+  --bg4:   #161c25;
+  --bg5:   #1d2430;
+  --bdr:   rgba(255,255,255,0.06);
+  --bmd:   rgba(255,255,255,0.11);
+  --blg:   rgba(255,255,255,0.18);
+  --t1:    #eef0f3;
+  --t2:    #8a8f9a;
+  --t3:    #4a5060;
+  --coh:   #39d353;
+  --cdim:  rgba(57,211,83,0.08);
+  --cglow: rgba(57,211,83,0.16);
+  --ct:    #5fe873;
+  --blue:  #4f8ef7;
+  --bdim:  rgba(79,142,247,0.08);
+  --amb:   #f59e0b;
+  --adim:  rgba(245,158,11,0.08);
+  --at:    #fbbf24;
+  --red:   #f05858;
+  --rddim: rgba(240,88,88,0.08);
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:60px;}
+body{
+  background:var(--bg);color:var(--t1);
+  font-family:'Geist',system-ui,sans-serif;font-size:16px;
+  line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* NAV */
+.nav{
+  position:sticky;top:0;z-index:200;
+  background:rgba(5,7,10,0.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--bdr);padding:0 5vw;
+}
+.nav-i{
+  max-width:1160px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  height:56px;gap:16px;flex-wrap:nowrap;
+}
+.nav-logo{
+  font-family:'Geist Mono',monospace;font-size:12px;
+  color:var(--t1);letter-spacing:0.04em;white-space:nowrap;flex-shrink:0;
+}
+.nav-logo .sep{color:var(--t3);margin:0 8px;}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;}
+.np{
+  font-size:12px;font-weight:500;padding:5px 13px;
+  border-radius:100px;border:1px solid var(--bdr);
+  color:var(--t2);background:transparent;
+  text-decoration:none;transition:all 0.14s;white-space:nowrap;
+}
+.np:hover{border-color:var(--bmd);color:var(--t1);}
+.np.cta{background:var(--coh);border-color:var(--coh);color:#000;font-weight:600;}
+.np.cta:hover{opacity:0.85;}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  cursor:pointer;background:none;border:none;padding:4px;flex-shrink:0;
+}
+.hamburger span{
+  display:block;width:21px;height:1.5px;
+  background:var(--t1);border-radius:2px;
+  transition:transform 0.3s,opacity 0.3s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+.mob-menu{
+  display:none;position:fixed;inset:0;top:56px;
+  background:var(--bg);z-index:190;
+  flex-direction:column;padding:32px 5vw;gap:0;
+  border-top:1px solid var(--bdr);
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{
+  display:block;font-size:22px;
+  font-family:'Instrument Serif',serif;font-style:italic;
+  color:var(--t1);text-decoration:none;
+  padding:18px 0;border-bottom:1px solid var(--bdr);
+}
+.mob-menu a:last-child{border-bottom:none;}
+.mob-menu a.cta-mob{color:var(--coh);}
+
+@media(max-width:760px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* WRAP + SECTION */
+.wrap{max-width:1160px;margin:0 auto;padding:0 5vw;}
+section{padding:88px 0;border-bottom:1px solid var(--bdr);}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* COVER */
+.cover{
+  padding:110px 5vw 90px;max-width:1160px;margin:0 auto;
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--bdr);
+}
+.cover-glow-a{
+  position:absolute;top:-140px;right:-80px;
+  width:560px;height:560px;
+  background:radial-gradient(circle,var(--cglow) 0%,transparent 65%);
+  pointer-events:none;
+}
+.cover-glow-b{
+  position:absolute;bottom:-100px;left:20%;
+  width:360px;height:360px;
+  background:radial-gradient(circle,rgba(79,142,247,0.07) 0%,transparent 65%);
+  pointer-events:none;
+}
+.c-eyebrow{
+  font-family:'Geist Mono',monospace;font-size:11px;
+  letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:28px;display:block;
+}
+.c-title{
+  font-family:'Instrument Serif',serif;
+  font-size:clamp(46px,8.5vw,104px);
+  font-weight:400;line-height:0.92;letter-spacing:-0.02em;
+  color:var(--t1);margin-bottom:26px;position:relative;z-index:1;
+}
+.c-title em{font-style:italic;color:var(--coh);}
+.c-title .ghost{
+  color:transparent;
+  -webkit-text-stroke:1px rgba(255,255,255,0.1);
+}
+.c-sub{
+  font-size:clamp(15px,1.8vw,18px);color:var(--t2);
+  line-height:1.82;max-width:580px;margin-bottom:42px;
+  font-weight:300;position:relative;z-index:1;
+}
+.c-sub strong{color:var(--t1);font-weight:500;}
+.c-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--cdim);border:1px solid rgba(57,211,83,0.2);
+  color:var(--coh);font-family:'Geist Mono',monospace;
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  padding:8px 18px;border-radius:100px;margin-bottom:64px;
+  position:relative;z-index:1;
+}
+.pill-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--coh);animation:blink 2.2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
+.c-footer{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  padding-top:28px;border-top:1px solid var(--bdr);
+  flex-wrap:wrap;gap:20px;position:relative;z-index:1;
+}
+.c-info{font-size:14px;color:var(--t2);line-height:2;}
+.c-info strong{display:block;font-size:15px;color:var(--t1);font-weight:500;margin-bottom:2px;}
+.c-toc{display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.c-toc a{
+  font-family:'Geist Mono',monospace;font-size:11px;
+  color:var(--t3);text-decoration:none;letter-spacing:0.04em;
+  transition:color 0.14s;
+}
+.c-toc a:hover{color:var(--t1);}
+
+/* SECTION HEADER */
+.sec-ey{
+  display:flex;align-items:baseline;gap:16px;margin-bottom:52px;
+}
+.sec-num{
+  font-family:'Geist Mono',monospace;font-size:11px;
+  color:var(--t3);letter-spacing:0.1em;text-transform:uppercase;flex-shrink:0;
+}
+.sec-nm{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:clamp(26px,4vw,42px);color:var(--t1);
+}
+
+/* STAT ROW */
+.stat-row{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--bdr);
+  border:1px solid var(--bdr);border-radius:12px;overflow:hidden;
+  margin-bottom:56px;
+}
+.stat{
+  background:var(--bg2);padding:28px 24px;
+}
+.stat-val{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:clamp(28px,4vw,46px);color:var(--coh);
+  line-height:1;margin-bottom:8px;
+}
+.stat-lab{font-size:13px;color:var(--t3);line-height:1.5;}
+@media(max-width:680px){
+  .stat-row{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:380px){
+  .stat-row{grid-template-columns:1fr;}
+}
+
+/* AUDIT SECTION */
+.audit-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+.tbtn{
+  font-size:13px;font-weight:500;
+  padding:7px 18px;border-radius:100px;
+  border:1px solid var(--bdr);color:var(--t2);
+  background:transparent;cursor:pointer;transition:all 0.14s;
+  font-family:'Geist',sans-serif;
+}
+.tbtn:hover{border-color:var(--bmd);color:var(--t1);}
+.tbtn.on{background:var(--coh);border-color:var(--coh);color:#000;font-weight:600;}
+
+.apanel{display:none;}
+.apanel.on{display:block;}
+
+.ablock{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;
+  overflow:hidden;margin-bottom:16px;
+}
+.ablock-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 24px;border-bottom:1px solid var(--bdr);
+  flex-wrap:wrap;gap:10px;
+}
+.ablock-title{
+  font-size:14px;font-weight:500;color:var(--t1);
+}
+.abadge{
+  font-family:'Geist Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:100px;
+}
+.abadge.gap{background:var(--rddim);color:var(--red);}
+.abadge.ok{background:var(--cdim);color:var(--coh);}
+.abadge.opp{background:var(--adim);color:var(--at);}
+.abadge.fix{background:var(--bdim);color:var(--blue);}
+
+.arow{
+  display:grid;grid-template-columns:1fr 1fr;
+  border-bottom:1px solid var(--bdr);
+}
+.arow:last-child{border-bottom:none;}
+.acell{
+  padding:18px 24px;font-size:14px;
+  line-height:1.65;color:var(--t2);
+}
+.acell:first-child{border-right:1px solid var(--bdr);}
+.acell strong{color:var(--t1);font-weight:500;display:block;margin-bottom:4px;font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.05em;text-transform:uppercase;}
+@media(max-width:640px){
+  .arow{grid-template-columns:1fr;}
+  .acell:first-child{border-right:none;border-bottom:1px solid var(--bdr);}
+}
+
+/* PERSONA SWITCH */
+.persona-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:32px;
+}
+.ptab{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:10px;
+  padding:20px;cursor:pointer;transition:all 0.16s;
+}
+.ptab:hover{border-color:var(--bmd);}
+.ptab.on{border-color:var(--coh);background:var(--cdim);}
+.ptab-label{
+  font-family:'Geist Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:8px;
+}
+.ptab.on .ptab-label{color:var(--coh);}
+.ptab-title{font-size:14px;font-weight:500;color:var(--t1);}
+.ptab-sub{font-size:13px;color:var(--t2);margin-top:4px;}
+@media(max-width:640px){
+  .persona-grid{grid-template-columns:1fr;}
+}
+
+.p-out-wrap{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;
+  overflow:hidden;transition:all 0.2s;
+}
+.p-prompt{
+  padding:40px 32px;text-align:center;
+  color:var(--t3);font-size:14px;
+  font-family:'Geist Mono',monospace;letter-spacing:0.04em;
+}
+.p-output{display:none;padding:32px;}
+.p-output.on{display:block;}
+.p-otag{
+  font-family:'Geist Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--coh);margin-bottom:16px;display:block;
+}
+.p-ohed{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:clamp(18px,2.5vw,24px);color:var(--t1);
+  line-height:1.35;margin-bottom:20px;
+}
+.p-obody{font-size:15px;color:var(--t2);line-height:1.78;}
+.p-obody strong{color:var(--t1);font-weight:500;}
+
+/* GTM BRIEF */
+.brief-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+}
+@media(max-width:660px){
+  .brief-grid{grid-template-columns:1fr;}
+}
+.bcard{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;
+  padding:28px;
+}
+.bcard-tag{
+  font-family:'Geist Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:14px;display:block;
+}
+.bcard h4{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:20px;color:var(--t1);margin-bottom:12px;line-height:1.3;
+}
+.bcard p{font-size:14px;color:var(--t2);line-height:1.72;}
+.bcard p strong{color:var(--t1);font-weight:500;}
+
+.bcard.full{grid-column:1/-1;}
+.bcard.accent{border-color:rgba(57,211,83,0.2);background:var(--cdim);}
+.bcard.accent .bcard-tag{color:var(--coh);}
+
+/* COPY EXAMPLES */
+.cex{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:12px;
+  overflow:hidden;margin-bottom:16px;
+}
+.cex-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 24px;border-bottom:1px solid var(--bdr);flex-wrap:wrap;gap:10px;
+}
+.cex-ch{
+  font-family:'Geist Mono',monospace;font-size:11px;
+  color:var(--t3);letter-spacing:0.05em;
+}
+.cbadge{
+  font-family:'Geist Mono',monospace;font-size:10px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  padding:3px 10px;border-radius:100px;
+}
+.cbadge.web{background:var(--cdim);color:var(--coh);}
+.cbadge.sales{background:var(--bdim);color:var(--blue);}
+.cbadge.email{background:var(--adim);color:var(--at);}
+.cex-body{padding:24px;}
+.ched{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:clamp(17px,2.2vw,21px);color:var(--t1);
+  line-height:1.35;margin-bottom:16px;
+}
+.ctxt{font-size:15px;color:var(--t2);line-height:1.78;margin-bottom:16px;}
+.cwhy{
+  font-size:13px;color:var(--t3);line-height:1.7;
+  padding:16px;background:var(--bg3);border-radius:8px;
+}
+.cwhy strong{color:var(--t2);}
+
+/* WORK GRID */
+.wgrid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+@media(max-width:740px){
+  .wgrid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:460px){
+  .wgrid{grid-template-columns:1fr;}
+}
+.wcard{
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:10px;
+  padding:24px;text-decoration:none;transition:all 0.16s;display:flex;flex-direction:column;
+}
+.wcard:hover{border-color:var(--bmd);transform:translateY(-2px);}
+.wcard-tag{
+  font-family:'Geist Mono',monospace;font-size:10px;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--t3);margin-bottom:12px;display:block;
+}
+.wcard h4{font-size:15px;font-weight:500;color:var(--t1);margin-bottom:10px;line-height:1.4;}
+.wcard p{font-size:13px;color:var(--t2);line-height:1.65;flex:1;}
+.warr{
+  font-size:18px;color:var(--t3);margin-top:16px;
+  display:inline-block;transition:transform 0.14s;
+}
+.wcard:hover .warr{transform:translateX(4px);color:var(--coh);}
+
+/* SIGNATURE */
+.sig{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:56px 0 72px;flex-wrap:wrap;gap:28px;
+}
+.sig-name{
+  font-family:'Instrument Serif',serif;font-style:italic;
+  font-size:clamp(28px,4vw,42px);color:var(--t1);line-height:1.2;
+}
+.sig-name span{color:var(--coh);}
+.sig-det{font-size:14px;color:var(--t2);line-height:2;margin-top:8px;}
+.sig-det a{color:var(--t2);text-decoration:none;transition:color 0.14s;}
+.sig-det a:hover{color:var(--coh);}
+.sig-btns{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:500;
+  padding:11px 24px;border-radius:8px;
+  text-decoration:none;transition:all 0.14s;
+}
+.sbtn.pri{background:var(--coh);color:#000;}
+.sbtn.pri:hover{opacity:0.88;}
+.sbtn.ghost{
+  border:1px solid var(--bdr);color:var(--t2);
+  background:transparent;
+}
+.sbtn.ghost:hover{border-color:var(--bmd);color:var(--t1);}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="nav-logo">Bhanu Kumar<span class="sep">/</span>Cohere</div>
+    <div class="nav-links">
+      <a href="#audit" class="np">Positioning Audit</a>
+      <a href="#gtm" class="np">GTM Brief</a>
+      <a href="#personas" class="np">Personas</a>
+      <a href="#copy" class="np">Copy Work</a>
+      <a href="#work" class="np">Other Work</a>
+      <a href="mailto:bhanukumar0902@gmail.com" class="np cta">Get in touch</a>
+    </div>
+    <button class="hamburger" id="hbg" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mob">
+  <a href="#audit" onclick="closeMob()">Positioning Audit</a>
+  <a href="#gtm" onclick="closeMob()">GTM Brief</a>
+  <a href="#personas" onclick="closeMob()">Personas</a>
+  <a href="#copy" onclick="closeMob()">Copy Work</a>
+  <a href="#work" onclick="closeMob()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com" class="cta-mob" onclick="closeMob()">Get in touch</a>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-glow-a"></div>
+  <div class="cover-glow-b"></div>
+
+  <span class="c-eyebrow">Proof of Work &nbsp;&#183;&nbsp; Product Marketing</span>
+
+  <h1 class="c-title">
+    <em>Scale</em><br>
+    <span class="ghost">intelligence.</span><br>
+    Actually.
+  </h1>
+
+  <p class="c-sub">
+    Cohere has the right product and the right moment. What it needs now is the marketing machinery to make sure the right buyers know it before they default to OpenAI. This is how I'd help build that.
+  </p>
+
+  <div class="c-pill">
+    <span class="pill-dot"></span>
+    Product Marketing &nbsp;&#183;&nbsp; Bhanu Kumar
+  </div>
+
+  <div class="c-footer">
+    <div class="c-info">
+      <strong>Bhanu Kumar</strong>
+      Product Marketing &nbsp;&#183;&nbsp; B2B SaaS &amp; Enterprise AI
+    </div>
+    <div class="c-toc">
+      <a href="#audit">01 &mdash; Positioning Audit</a>
+      <a href="#gtm">02 &mdash; GTM Brief</a>
+      <a href="#personas">03 &mdash; Persona Messaging</a>
+      <a href="#copy">04 &mdash; Copy Examples</a>
+      <a href="#work">05 &mdash; Other Work</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- 01 POSITIONING AUDIT -->
+<section id="audit">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 01</span>
+      <span class="sec-nm">Positioning Audit</span>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat">
+        <div class="stat-val">$240M</div>
+        <div class="stat-lab">ARR achieved in 2025, up from $62M at end of 2024</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">85%</div>
+        <div class="stat-lab">Revenue from private deployments, mostly in finance, healthcare, and government</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">$7B</div>
+        <div class="stat-lab">Valuation as of Sep 2025, after 4x revenue growth in a year</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">70%+</div>
+        <div class="stat-lab">Gross margins, unusual for a foundational model company at this scale</div>
+      </div>
+    </div>
+
+    <p style="font-size:15px;color:var(--t2);line-height:1.8;max-width:740px;margin-bottom:40px;" class="reveal">
+      Cohere is doing something genuinely unusual: building a profitable (or near-profitable) path in the LLM business by rejecting the consumer race entirely. The commercial signals are strong. The positioning, though, hasn't caught up with the story.
+      The tabs below are what I found after spending time with Cohere's website, product pages, and the competitive landscape across OpenAI, Anthropic, and Mistral.
+    </p>
+
+    <div class="audit-tabs reveal">
+      <button class="tbtn on" onclick="swTab('homepage', this)">Homepage</button>
+      <button class="tbtn" onclick="swTab('messaging', this)">Messaging</button>
+      <button class="tbtn" onclick="swTab('competitive', this)">vs Competitors</button>
+      <button class="tbtn" onclick="swTab('launch', this)">Product Launch (North)</button>
+    </div>
+
+    <!-- TAB: HOMEPAGE -->
+    <div class="apanel on" id="ap-homepage">
+      <div class="ablock reveal">
+        <div class="ablock-head">
+          <span class="ablock-title">cohere.com &nbsp;&#183;&nbsp; Homepage</span>
+          <span class="abadge gap">Gaps found</span>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>What's There</strong>Headline reads "Powering the world's leading enterprises with AI." Clean, confident. The product names (Command, Embed, Rerank, North) are visible. Logos of partners like Oracle, McKinsey, SAP are present.</div>
+          <div class="acell"><strong>What's Missing</strong>No single organizing idea about why Cohere specifically. The headline could belong to Salesforce, SAP, or any vendor attaching "AI" to their name. Cohere's actual differentiator, the security-first, cloud-agnostic, private-deployment model, doesn't appear until you scroll deep. An enterprise IT buyer who bounces in 8 seconds takes nothing with them.</div>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>Specific Line</strong>"Powering the world's leading enterprises with AI" performs zero differentiation. Every AI company is saying a version of this right now.</div>
+          <div class="acell"><strong>Suggested Direction</strong>Lead with the one thing that actually separates Cohere: AI that never leaves your walls. Something like: "The enterprise AI platform that runs in your cloud, not ours." Then build down from there.</div>
+        </div>
+      </div>
+
+      <div class="ablock reveal">
+        <div class="ablock-head">
+          <span class="ablock-title">Trust signals</span>
+          <span class="abadge opp">Opportunity</span>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>What's There</strong>Partner logos (Oracle, Salesforce, McKinsey, SAP). Some mention of deployment flexibility and security certifications.</div>
+          <div class="acell"><strong>What's Missing</strong>The Canadian government awarded Cohere $240M in sovereign AI funding. RBC and Bell Canada are live enterprise customers. These aren't just logos. They're proof that regulated, sovereign-data-sensitive institutions chose Cohere over OpenAI. That's a completely different trust signal than a partnership badge, and it's not on the homepage.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: MESSAGING -->
+    <div class="apanel" id="ap-messaging">
+      <div class="ablock reveal">
+        <div class="ablock-head">
+          <span class="ablock-title">Core value prop &nbsp;&#183;&nbsp; What Cohere says it is</span>
+          <span class="abadge gap">Clarity gap</span>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>The Current Problem</strong>Cohere's messaging tries to do too much simultaneously: it's talking to developers building on the API, enterprise IT buyers evaluating North, and government/regulated sectors worried about data sovereignty. These three audiences want completely different things. The current homepage tries to serve all of them at once, so it serves none of them well.</div>
+          <div class="acell"><strong>Why it Matters</strong>When OpenAI or Anthropic talks to a CIO at a bank, they're playing offense with brand recognition and fighting a long compliance battle. Cohere should be walking into that same conversation saying "we were designed for your problem from day one." That story is true. But the current messaging buries it.</div>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>The Sovereignty Angle</strong>The $240M Canadian government grant, the non-binding deployment deal with the federal public service, the designation as a "national champion" by Canada's AI Minister. These are not normal PMM talking points. This is a geopolitical positioning wedge that almost no competitor can replicate.</div>
+          <div class="acell"><strong>What to Do With It</strong>Build a dedicated "AI Sovereignty" positioning pillar. Create a landing page specifically for regulated sectors and government buyers. The message: OpenAI ships your prompts to Microsoft's cloud. Cohere runs inside yours. For a regulated financial institution or a government department, that's not a feature. That's the whole decision.</div>
+        </div>
+      </div>
+
+      <div class="ablock reveal">
+        <div class="ablock-head">
+          <span class="ablock-title">Product naming &nbsp;&#183;&nbsp; Command, Embed, Rerank, North</span>
+          <span class="abadge ok">Mostly working</span>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>What's Working</strong>Command is a strong brand name for an enterprise LLM. It implies control, authority, and precision, all of which resonate with the buyer profile. Embed and Rerank are descriptive and functional, which works fine for a developer-facing product.</div>
+          <div class="acell"><strong>The North Problem</strong>North as the brand for the agentic workspace is interesting but slightly abstract. The positioning around North needs sharper anchoring. Currently, the messaging says it "automates office tasks" and enables enterprise workflows. That's table stakes territory. The specific value of North has to be: AI that your legal, compliance, and IT team have already approved, built on the models your engineers already use.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: COMPETITIVE -->
+    <div class="apanel" id="ap-competitive">
+      <div class="ablock reveal">
+        <div class="ablock-head">
+          <span class="ablock-title">Competitive landscape &nbsp;&#183;&nbsp; OpenAI, Anthropic, Mistral</span>
+          <span class="abadge fix">Positioning opportunity</span>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>OpenAI</strong>Locked to Azure infrastructure. Consumer-first DNA baked into the product and the brand. The GPT brand is enormous but it also means every CIO has read three headlines about ChatGPT data leaks and board-level AI bans. OpenAI's enterprise play is real, but it has a trust overhang to fight through in regulated sectors.</div>
+          <div class="acell"><strong>Anthropic</strong>Safety narrative is credible and well-executed. Constitutional AI is a genuinely differentiated idea. Locked to AWS, which creates the same cloud-dependency concern as OpenAI for governments and regulated buyers. Growing fast in enterprise but still more known as a developer-first company.</div>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>Mistral</strong>Open-source positioning resonates with European sovereign AI buyers. But "open source" is both the pitch and the limitation: enterprises who want dedicated support, SLAs, and a named account team can't get that from a community model. Mistral is also still primarily Paris-based with limited enterprise sales infrastructure.</div>
+          <div class="acell"><strong>Cohere's Opening</strong>None of these competitors can credibly run inside a government VPC, an on-premises bank data center, and a multi-cloud enterprise simultaneously while offering SLA-backed support. Cohere can. That's the competitive frame. Stop competing on model benchmarks (where frontier models will always win on paper) and compete on deployment trust. The question isn't which model scores highest on MMLU. It's which model you'd actually bet your regulatory compliance on.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: NORTH LAUNCH -->
+    <div class="apanel" id="ap-launch">
+      <div class="ablock reveal">
+        <div class="ablock-head">
+          <span class="ablock-title">North &nbsp;&#183;&nbsp; Agentic AI platform launch (Jan 2025)</span>
+          <span class="abadge opp">Launch analysis</span>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>What Went Well</strong>RBC and Bell Canada as named launch customers is genuinely strong. These aren't startup reference customers. A Big Six bank and a national telecom using an agentic AI platform is a significant signal for other regulated enterprises evaluating the category.</div>
+          <div class="acell"><strong>What Was Missed</strong>The launch narrative leaned on product features ("automates workflows," "enterprise search") rather than the business outcome story. The question a bank's CIO actually has is not "what does North do?" It's "what happened to productivity at RBC in the 90 days after they deployed it?" That number, even a directional one, would have owned the category conversation for months.</div>
+        </div>
+        <div class="arow">
+          <div class="acell"><strong>Distribution Gap</strong>The North launch reached the tech press. It didn't reach the financial services trade press, the government technology publications, or the procurement community that actually makes buying decisions in Cohere's target verticals. B2B enterprise launches need a trade media layer that product launches often don't build.</div>
+          <div class="acell"><strong>Next Launch Recommendation</strong>For the next major North update or Model Vault launch: lead with a specific vertical customer outcome (with numbers), seed the regulated-sector trade press 2 weeks before, and publish a "security and compliance" dedicated landing page at the same time. The product press will follow the trade press in this buyer segment, not the other way around.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 02 GTM BRIEF -->
+<section id="gtm">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 02</span>
+      <span class="sec-nm">GTM Brief: AI Sovereignty</span>
+    </div>
+
+    <p style="font-size:15px;color:var(--t2);line-height:1.8;max-width:720px;margin-bottom:44px;" class="reveal">
+      Cohere's biggest untapped opportunity is the sovereign AI conversation happening right now in finance, government, and healthcare. No competitor owns this space. Here's how I'd build a GTM motion around it.
+    </p>
+
+    <div class="brief-grid reveal">
+
+      <div class="bcard accent full">
+        <span class="bcard-tag">The Core Insight</span>
+        <h4>Every regulated enterprise has the same problem. They want AI. They can't let their data leave.</h4>
+        <p>Enterprise AI adoption in financial services, government, and healthcare isn't slow because these buyers don't believe in the technology. It's slow because the three biggest providers are architecturally incompatible with their compliance requirements. A national bank in Canada, Germany, or Japan cannot run workloads through OpenAI's Azure tenancy and satisfy their data residency obligations. Cohere can run inside their walls. That's the entire conversation. Build the GTM motion around that single truth.</p>
+      </div>
+
+      <div class="bcard">
+        <span class="bcard-tag">ICP</span>
+        <h4>Who we're going after</h4>
+        <p>Primary: CTO and Head of AI at regulated enterprises in banking, insurance, and government. These buyers have budget, have already evaluated OpenAI and Anthropic, and got blocked at the security review. Secondary: Procurement and compliance leads who veto AI vendors. They're not the champion, but they're the blocker. Sales enablement needs to arm the champion to handle them.</p>
+      </div>
+
+      <div class="bcard">
+        <span class="bcard-tag">Category Frame</span>
+        <h4>We're not competing on model benchmarks</h4>
+        <p>The model benchmark conversation is one Cohere will sometimes lose to frontier models. The deployment trust conversation is one Cohere wins by design. Reframe every competitive evaluation: the question isn't which model scored highest on a leaderboard. It's which model your IT security team, your legal team, and your regulator would let you actually deploy.</p>
+      </div>
+
+      <div class="bcard">
+        <span class="bcard-tag">Launch Sequence</span>
+        <h4>Vertical-by-vertical, not broad</h4>
+        <p><strong>Month 1:</strong> Financial services pillar. Landing page, customer story (RBC), trade press seeding in banking tech outlets. <strong>Month 2:</strong> Government and public sector. Canadian federal deployment story, sovereignty positioning content. <strong>Month 3:</strong> Healthcare. HIPAA compliance angle, Ensemble Health partnership story. Each vertical gets its own page, its own proof points, and its own sales deck.</p>
+      </div>
+
+      <div class="bcard">
+        <span class="bcard-tag">Content Engine</span>
+        <h4>What to publish and where</h4>
+        <p>Stop treating the Cohere blog as a research publication venue. It should be a product marketing asset. Every piece answers a buyer question: "Can I run this without sending data to your servers?" "What happens to my data when I use Rerank?" "How does North compare to Microsoft Copilot for a bank?" These are the questions killing deals. Write the answers first, then get them in front of the people asking.</p>
+      </div>
+
+      <div class="bcard">
+        <span class="bcard-tag">Competitive Playbook</span>
+        <h4>When OpenAI comes up in the deal</h4>
+        <p>Don't attack. Validate the research, then shift the frame. "OpenAI is a great product and most of our customers evaluated them first. The question that came up in their security review was: where does training data go? Who can access your prompts? Can this run fully air-gapped? If your team hasn't answered those yet, we'd love to show you how we've solved them." Then close with the RBC case.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- 03 PERSONA MESSAGING -->
+<section id="personas">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 03</span>
+      <span class="sec-nm">Persona Messaging</span>
+    </div>
+
+    <p style="font-size:15px;color:var(--t2);line-height:1.8;max-width:680px;margin-bottom:36px;" class="reveal">
+      Cohere's product works for three very different buyers, each of whom needs a completely different version of the same truth. Click a persona to see how the message shifts.
+    </p>
+
+    <div class="persona-grid reveal">
+      <div class="ptab" onclick="swBuyer('cto', this)">
+        <div class="ptab-label">Buyer 01</div>
+        <div class="ptab-title">CTO / Head of AI</div>
+        <div class="ptab-sub">Enterprise, regulated sector</div>
+      </div>
+      <div class="ptab" onclick="swBuyer('dev', this)">
+        <div class="ptab-label">Buyer 02</div>
+        <div class="ptab-title">Developer / Builder</div>
+        <div class="ptab-sub">Team using the API to ship</div>
+      </div>
+      <div class="ptab" onclick="swBuyer('procurement', this)">
+        <div class="ptab-label">Buyer 03</div>
+        <div class="ptab-title">Procurement / Compliance</div>
+        <div class="ptab-sub">The person who can say no</div>
+      </div>
+    </div>
+
+    <div class="p-out-wrap reveal">
+      <div class="p-prompt" id="p-prompt">Select a buyer persona above to see the messaging shift.</div>
+      <div class="p-output" id="p-output">
+        <span class="p-otag" id="p-tag"></span>
+        <div class="p-ohed" id="p-hed"></div>
+        <div class="p-obody" id="p-body"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 04 COPY EXAMPLES -->
+<section id="copy">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 04</span>
+      <span class="sec-nm">Copy Examples</span>
+    </div>
+
+    <p style="font-size:15px;color:var(--t2);line-height:1.8;max-width:680px;margin-bottom:44px;" class="reveal">
+      Four pieces of copy across the formats a PMM at Cohere would own most often. Each one is written for a specific job, not to demonstrate range.
+    </p>
+
+    <!-- COPY 1: Homepage hero -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Website &nbsp;&#183;&nbsp; Homepage hero rewrite</span>
+        <span class="cbadge web">Web copy</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">The AI platform that runs inside your walls, not ours.</div>
+        <div class="ctxt">Most enterprise AI starts with a question your security team can't answer: where does my data go? Cohere was built so you never have to ask it. Deploy Command, Rerank, and Embed inside your own cloud, your own VPC, or fully on-premises. Your models, your data, your infrastructure. We just built the engine.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The current homepage leads with a claim that 40 other AI vendors also make. This version leads with the buyer's actual problem (the security review question that's killing deals), answers it in the first sentence, and then explains the product in terms that matter to the ICP. The phrase "We just built the engine" is also a deliberate callback to Cohere's origins as a research lab, for readers who know the background.</div>
+      </div>
+    </div>
+
+    <!-- COPY 2: Cold outreach email -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Sales Enablement &nbsp;&#183;&nbsp; Cold outreach email (Head of AI, financial services)</span>
+        <span class="cbadge email">Email</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Subject: The AI your security team will actually approve</div>
+        <div class="ctxt">Hi [Name],<br><br>Most AI conversations at your level end the same way: the business case is strong, the technology works, and then the security review comes back with three questions nobody can answer about data residency and model access logs.<br><br>Cohere was built to get past that conversation. Our models run inside your cloud tenancy or on-premises infrastructure. Your prompts don't touch our servers. Your data never leaves your environment. RBC ran the same evaluation and chose us for exactly this reason.<br><br>Happy to send the deployment architecture doc and the compliance checklist we've built for financial services, if that would be useful for your team's evaluation.<br><br>Worth 20 minutes?</div>
+        <div class="cwhy"><strong>Why this works:</strong> The email names the actual problem (the security review wall) rather than leading with product features. It acknowledges the buyer's process, not just the buyer's role. RBC is dropped as a reference without being oversold. The CTA is low-friction ("send the doc") rather than a hard ask for a meeting. The last line, "Worth 20 minutes?", is a softer and more effective close than "Would you like to schedule a call?"</div>
+      </div>
+    </div>
+
+    <!-- COPY 3: Launch announcement -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Product Launch &nbsp;&#183;&nbsp; Model Vault announcement (internal blog draft)</span>
+        <span class="cbadge web">Launch copy</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">Model Vault: AI inference that never leaves your network.</div>
+        <div class="ctxt">The question we hear from security teams isn't "does your model work?" It's "does our data ever touch your infrastructure?" Until now, the honest answer was complicated. Today, it's not.<br><br>Model Vault is Cohere's dedicated inference platform for regulated and security-sensitive enterprises. Deploy Command, Rerank, and Embed inside an isolated VPC or fully on-premises. Your prompts run on your hardware. Your outputs stay in your environment. Cohere handles the model operations. You keep the keys to the building.<br><br>It's available now for enterprises on private deployment agreements. If you've been waiting to evaluate Cohere until you could answer your IT team's questions, now you can.</div>
+        <div class="cwhy"><strong>Why this works:</strong> Product launch copy for a security-focused feature often falls into listing specs. This version leads with the customer's fear (data leaving their environment), acknowledges the previous honest answer was "complicated," and positions the launch as a resolution rather than a feature addition. The phrase "You keep the keys to the building" is intentionally colloquial to contrast with the technical context and make the benefit feel real rather than abstract.</div>
+      </div>
+    </div>
+
+    <!-- COPY 4: Sales objection card -->
+    <div class="cex reveal">
+      <div class="cex-top">
+        <span class="cex-ch">Sales Enablement &nbsp;&#183;&nbsp; Objection card (when they say "we're already testing GPT-4")</span>
+        <span class="cbadge sales">Enablement</span>
+      </div>
+      <div class="cex-body">
+        <div class="ched">When they say "we've already started testing with OpenAI"</div>
+        <div class="ctxt">Don't counter the choice. Validate it and ask one question: "That makes sense, GPT-4 is a great model and most of our customers tested it first. The thing that usually comes up when they move from pilot to production is the security review. Specifically: where are prompts logged, who at OpenAI can access your completions, and what does your data residency obligation actually require? Has your team worked through those yet, or is that conversation still ahead of you?" Then stop talking. If the security review hasn't happened yet, you've just become useful to the evaluation. If it has and they got stuck, you've opened exactly the right door.</div>
+        <div class="cwhy"><strong>Why this works:</strong> The instinct when a prospect names a competitor is to immediately list your advantages. That usually triggers defensiveness and makes the rep look like they can't handle competition. This card tells the rep to agree first, then open a specific, known gap with a question instead of a claim. The question is specific enough to feel like experience rather than a script. And it ends by creating silence, which is where the prospect does the most useful thinking.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- 05 OTHER WORK -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-ey reveal">
+      <span class="sec-num">Part 05</span>
+      <span class="sec-nm">Other Relevant Work</span>
+    </div>
+    <div class="wgrid reveal">
+      <a href="https://bhanuexcalibur.github.io/Boundless-PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">B2B messaging &nbsp;&#183;&nbsp; Compliance infra</div>
+        <h4>Boundless &ndash; Messaging Audit</h4>
+        <p>Three-buyer messaging rewrite for a compliance infrastructure product. Same challenge as Cohere: one technical product, three audiences who each need a completely different emotional frame. Closest structural parallel to this PoW.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Canonical/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; Enterprise infra / Developer tools</div>
+        <h4>Canonical &ndash; Proof of Work</h4>
+        <p>Positioning audit, GTM brief, and multi-buyer copy for Canonical's Ubuntu Core and Ubuntu Pro products. The core challenge is selling a technical infrastructure product to buyers with very different levels of technical fluency. Directly relevant here.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/RelayFi_PoW/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; SMB fintech</div>
+        <h4>Relay Financial &ndash; Proof of Work</h4>
+        <p>Full product marketing PoW covering messaging audit, GTM brief, persona mapping, and copy across three buyer types. Comparable in scope and format to this page.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Stripe/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; Payments infra</div>
+        <h4>Stripe &ndash; Proof of Work</h4>
+        <p>Pricing narrative audit, GTM brief, and segment copy for Stripe. Relevant here because payments infrastructure and AI infrastructure share the same marketing problem: the product is complex, the buyers are different, and the story has to work for all of them.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Altitude_LandingPage/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Landing page &nbsp;&#183;&nbsp; Fintech infra</div>
+        <h4>Altitude &ndash; Stablecoin Business Account</h4>
+        <p>Repositioned landing page for a technically complex financial infrastructure product. The core challenge is identical to Cohere's enterprise web pages: translating infrastructure into copy that earns trust before asking for commitment.</p>
+        <span class="warr">&#8594;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Continuous/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;&#183;&nbsp; Developer tools</div>
+        <h4>Continuous &ndash; Proof of Work</h4>
+        <p>Full PoW for a developer-facing product with an enterprise sales motion. Shows how I handle the split between a technical champion audience and a business buyer decision-maker, which is exactly the split Cohere deals with across Command (API) and North (platform).</p>
+        <span class="warr">&#8594;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">linkedin.com/in/bhanuexcalibur</a> &nbsp;&#183;&nbsp;
+        <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">@excaliburbhanu</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/13iS-x0gErLESIoX5ItLO-dk4q2KBKivZ/view" target="_blank" rel="noopener">Full resume &#8594;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* NAV */
+function toggleMob() {
+  document.getElementById('mob').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+function closeMob() {
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+/* AUDIT TABS */
+function swTab(id, btn) {
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.tbtn').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('ap-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* PERSONA SWITCH */
+var buyers = {
+  cto: {
+    tag:  "Buyer: CTO / Head of AI at a Regulated Enterprise",
+    hed:  "Your security team already killed two AI vendors this quarter. Here's why ours passes review.",
+    body: "The real barrier to enterprise AI adoption in banking, insurance, and government isn't skepticism about the technology. It's data residency. Cohere's models deploy inside your own VPC or on-premises infrastructure. Your prompts don't leave your network. We don't train on your data. Your IT and legal teams get an architecture diagram, a compliance checklist, and a named account team, not a shared terms of service URL. <strong>RBC ran this same evaluation. The reason they chose us was the answer to one question: where does our data go? The answer is: it doesn't go anywhere. It stays with you.</strong>"
+  },
+  dev: {
+    tag:  "Buyer: Developer Building on the API",
+    hed:  "Command R+ in one API call. RAG that actually cites sources. No babysitting the output.",
+    body: "If you've spent time getting GPT-4 to stop hallucinating in a document retrieval pipeline, you'll notice something different about Command R+. It was specifically trained for grounded generation, which means it pulls answers from the documents you give it and cites the source, rather than confabulating from training data. The context window goes up to 128K tokens. Embed and Rerank work together out of the box for semantic search, so you're not stitching together three different providers to build one pipeline. <strong>Most teams ship their first RAG prototype in a day. The ones who've built on other models and switched usually say the same thing: the grounding is different. The citations are actually reliable.</strong>"
+  },
+  procurement: {
+    tag:  "Buyer: Procurement / Compliance Lead",
+    hed:  "Oracle uses it. McKinsey uses it. RBC uses it. The due diligence has been done.",
+    body: "Cohere holds SOC 2 Type II certification and supports deployment into FedRAMP-eligible environments. Our models are available on Microsoft Azure, AWS, Google Cloud, or fully on-premises, meaning you're not adding a new infrastructure vendor to your approved supplier list. The Canadian government awarded Cohere $240M in sovereign AI funding specifically because of our security architecture. <strong>The question a compliance team should ask any AI vendor is: what happens to our data if we stop the contract? With Cohere's private deployment model, the answer is straightforward. Your data was never on our infrastructure to begin with.</strong>"
+  }
+};
+
+function swBuyer(type, card) {
+  document.querySelectorAll('.ptab').forEach(function(c){ c.classList.remove('on'); });
+  card.classList.add('on');
+  var d = buyers[type];
+  document.getElementById('p-tag').textContent  = d.tag;
+  document.getElementById('p-hed').textContent  = d.hed;
+  document.getElementById('p-body').innerHTML   = d.body;
+  document.getElementById('p-prompt').style.display = 'none';
+  var out = document.getElementById('p-output');
+  out.classList.add('on');
+  out.style.opacity = '0';
+  out.style.transform = 'translateY(8px)';
+  out.style.transition = 'opacity 0.26s ease, transform 0.26s ease';
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){
+      out.style.opacity = '1';
+      out.style.transform = 'translateY(0)';
+    });
+  });
+}
+
+/* SCROLL REVEAL */
+if ('IntersectionObserver' in window) {
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.04, rootMargin: '0px 0px -8px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el){ obs.observe(el); });
+} else {
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+}
+
+window.addEventListener('load', function(){
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight - 20) el.classList.add('in');
+  });
+});
+</script>
+</body>
+</html>
